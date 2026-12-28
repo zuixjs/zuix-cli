@@ -30,6 +30,7 @@ const newProject = require('./commands/new-project');
 const generate = require('./commands/generate');
 const compilePage = require('./commands/compile-page');
 const {
+  classNameFromHyphens,
   copyFolder,
   generateServiceWorker,
   generateAppConfig,
@@ -41,6 +42,7 @@ module.exports = {
   newProject,
   generate,
   compilePage,
+  classNameFromHyphens,
   copyFolder,
   generateServiceWorker,
   generateAppConfig,

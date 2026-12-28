@@ -64,7 +64,7 @@ function copyFolder(source, destination, done) {
 }
 
 function generateAppConfig(opts) {
-    let config = Object.assign(options, opts);
+    let config = Object.assign({}, options, opts);
     config = JSON.parse(nunjucks.renderString(JSON.stringify(config), config));
     let cfg = `/* eslint-disable quotes */
 (function() {
@@ -129,7 +129,7 @@ generateSW({
  */
 
 function generateServiceWorker(opts) {
-    let config = Object.assign(options, opts);
+    let config = Object.assign({}, options, opts);
     config = JSON.parse(nunjucks.renderString(JSON.stringify(config), config));
     // This will return a Promise
     return workBox.generateSW({

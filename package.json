@@ -1,6 +1,6 @@
 {
   "name": "zuix",
-  "version": "0.5.5",
+  "version": "0.6.0",
   "description": "zUIx.js command line tool",
   "bin": {
     "zuix": "zuix.js"
@@ -39,5 +39,14 @@
   },
   "overrides": {
     "serialize-javascript": "^7.0.5"
+  },
+  "files": [
+    "index.js",
+    "zuix.js",
+    "commands",
+    "common"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.cjs"
   }
 }

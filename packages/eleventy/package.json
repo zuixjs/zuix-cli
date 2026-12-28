@@ -1,0 +1,53 @@
+{
+  "name": "@zuixjs/eleventy",
+  "version": "0.1.0",
+  "description": "Eleventy build and authoring tools for zuix.js projects",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/zuixjs/zuix-cli.git",
+    "directory": "packages/eleventy"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "exports": {
+    ".": "./index.mjs",
+    "./cli": "./cli.cjs",
+    "./search": "./search.cjs"
+  },
+  "files": [
+    "*.cjs",
+    "*.mjs"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
+    "capture-console": "^1.0.2",
+    "chalk": "^4.1.2",
+    "chokidar": "^3.5.3",
+    "compression": "^1.8.1",
+    "config": "^4.4.1",
+    "eslint": "^10.2.0",
+    "jsdom": "^29.0.1",
+    "less": "^4.6.4",
+    "mkdirp": "^3.0.1",
+    "moment": "^2.30.1",
+    "nunjucks": "^3.2.4",
+    "yesno": "^0.4.0",
+    "fuse.js": "^6.6.2"
+  },
+  "peerDependencies": {
+    "@11ty/eleventy": "^3.1.5",
+    "@11ty/eleventy-server-browsersync": "^1.0.2",
+    "zuix": "^0.6.0"
+  },
+  "devDependencies": {
+    "zuix": "file:../.."
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
