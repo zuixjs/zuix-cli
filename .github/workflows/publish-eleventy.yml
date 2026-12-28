@@ -15,10 +15,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: npm ci && npm test
-      - working-directory: packages/eleventy
+      - name: Verify Eleventy release tag
+        working-directory: packages/eleventy
         run: |
-          test "$GITHUB_REF_NAME" = "eleventy-v$(node -p "require('./package.json').version")"
-          npm ci
-          npm test
-          npm publish --access public --provenance
+          expected="eleventy-v$(node -p "require('./package.json').version")"
+          if [[ "$GITHUB_REF_NAME" != "$expected" ]]; then
+            echo "::error::Expected tag $expected, got $GITHUB_REF_NAME"
+            exit 1
+          fi
+      - name: Install CLI dependencies
+        run: npm ci
+      - name: Test CLI
+        run: npm test
+      - name: Install Eleventy dependencies
+        working-directory: packages/eleventy
+        run: npm ci
+      - name: Test Eleventy integration
+        working-directory: packages/eleventy
+        run: npm test
+      - name: Publish @zuixjs/eleventy to npm
+        working-directory: packages/eleventy
+        run: npm publish --access public --provenance

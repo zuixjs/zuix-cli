@@ -1,6 +1,6 @@
 {
   "name": "@zuixjs/eleventy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Eleventy build and authoring tools for zuix.js projects",
   "license": "MIT",
   "repository": {

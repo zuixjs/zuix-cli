@@ -1,9 +1,18 @@
 # @zuixjs/eleventy
 
-Shared build and authoring tools for zuix.js sites. Use Node 24 and run commands
-from the project root. Install the integration alongside zuix 0.6, Eleventy 3.1.5
-and @11ty/eleventy-server-browsersync 1.0.2 as development dependencies.
-Keep browser assets listed in zuix.build.dependencies in the site package.
+Shared build and authoring tools for zuix.js sites built with Eleventy 3.
+
+## Install from npm
+
+Use Node.js 24 and run this command from the root of your zuix.js site.
+
+```sh
+npm install --save-dev @zuixjs/eleventy@^0.1.1 zuix@^0.6.0 @11ty/eleventy@^3.1.5 @11ty/eleventy-server-browsersync@^1.0.2
+```
+
+Keep the browser assets listed in `zuix.build.dependencies` in your site's
+`package.json`. Commit the updated `package.json` and `package-lock.json` so
+other contributors can install the same versions with `npm ci`.
 
 ## Migrating a starter
 
@@ -30,8 +39,15 @@ module.exports = program => registerCommands(program);
 The previous local .eleventy-zuix.js and search filter are no longer required.
 Pass a custom filter explicitly via searchFilter. The starter retains forwarding
 modules for existing imports. NODE_ENV=production selects production settings.
-Keep the existing npm build, start and incremental scripts. Test with npm test
-and compare production output before deploying. No project is migrated by the CLI.
+Keep the existing npm build, start and incremental scripts. No project is migrated by the CLI.
+
+## Run the site
+
+Run `npx zuix start` to start the development server and open the local URL
+printed in the terminal. The command uses the CLI installed in your project.
+Run `npx zuix build` to invoke your site's `npm run build` script. For a
+standard starter, the build script runs `eleventy --config=.eleventy.mjs`.
+Compare the production output before deploying a migrated site.
 
 ## Options
 
@@ -56,6 +72,8 @@ From that checkout run node with the path to test/integration.cjs in this
 directory. It creates a disposable site. Run test/check-site.cjs against existing
 output with the arguments docs --legacy to check a pre-migration build.
 
-Publish zuix first. Configure npm trusted publishing for @zuixjs/eleventy
-and publish-eleventy.yml before using an eleventy-v* tag. Refresh the starter
+The integration has its own release workflow. The tag must match the package
+version, for example `eleventy-v0.1.1` for `0.1.1`. Configure npm trusted
+publishing on `@zuixjs/eleventy` for `zuixjs/zuix-cli` and
+`publish-eleventy.yml` with direct publishing enabled. Refresh the starter
 lockfile against the published packages before releasing the template.
